@@ -1,1 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
 
+<title>JUAKOOK | Official Artist Website</title>
+
+<meta name="description" content="Welcome to the world of JUAKOOK. Discover artist updates, photos, news and exclusive moments.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090611;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9,6,17,0.95);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(177,115,255,0.2);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #c99aff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #c99aff;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 70px;
+    background:
+    linear-gradient(rgba(9,6,17,.55),rgba(9,6,17,.95)),
+    radial-gradient(circle at center, #54247d, #090611 75%);
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 1.5s ease;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 12vw, 110px);
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-shadow: 0 0 35px rgba(185,120,255,.5);
+}
+
+.hero p {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #d7b8ff;
+    margin: 20px 0 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 1px solid #c99aff;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #a75bfa;
+    box-shadow: 0 0 25px #a75bfa;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #bda5d6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+}
+
+.about {
+    background: #100b1a;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 2;
+    color: #d2c7df;
+    font-size: 14px;
+}
+
+.gallery {
+    background: #090611;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.gallery-card {
+    min-height: 260px;
+    border: 1px solid rgba(201,154,255,.3);
+    border-radius: 12px;
+    background: linear-gradient(145deg,#29153e,#120b20);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d7b8ff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 35px rgba(169,95,255,.2);
+}
+
+.updates {
+    background: #100b1a;
+}
+
+.update-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid rgba(201,154,255,.3);
+    border-radius: 12px;
+    text-align: center;
+    background: #171022;
+}
+
+.update-box h3 {
+    color: #d7b8ff;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.update-box p {
+    color: #c8bdd5;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.social {
+    text-align: center;
+    background: #090611;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: white;
+    padding: 15px 25px;
+    border: 1px solid #a75bfa;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: #a75bfa;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #100b1a;
+    border-top: 1px solid rgba(201,154,255,.2);
+    color: #a99ab9;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:700px) {
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery-card {
+        min-height: 180px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+}
+
+@media(max-width:400px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JUAKOOK</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#updates">UPDATES</a>
+        <a href="#social">SOCIAL</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>JUAKOOK</h1>
+        <p>MUSIC • ART • INSPIRATION</p>
+        <a href="#about" class="button">DISCOVER MORE</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">ABOUT JUAKOOK</h2>
+    <p class="section-subtitle">THE ARTIST • THE JOURNEY • THE INSPIRATION</p>
+
+    <div class="about-content">
+        Welcome to the official JUAKOOK website.
+
+        <br><br>
+
+        Explore the world of JUAKOOK, discover the latest updates,
+        enjoy memorable moments and stay connected with the journey.
+
+        <br><br>
+
+        Thank you for being part of this incredible journey.
+    </div>
+</section>
+
+<section class="gallery" id="gallery">
+    <h2 class="section-title">PHOTO GALLERY</h2>
+    <p class="section-subtitle">SPECIAL MOMENTS AND MEMORIES</p>
+
+    <div class="gallery-grid">
+        <div class="gallery-card">PHOTO 01</div>
+        <div class="gallery-card">PHOTO 02</div>
+        <div class="gallery-card">PHOTO 03</div>
+        <div class="gallery-card">PHOTO 04</div>
+        <div class="gallery-card">PHOTO 05</div>
+        <div class="gallery-card">PHOTO 06</div>
+    </div>
+</section>
+
+<section class="updates" id="updates">
+    <h2 class="section-title">LATEST UPDATES</h2>
+    <p class="section-subtitle">NEWS AND ANNOUNCEMENTS</p>
+
+    <div class="update-box">
+        <h3>WELCOME TO JUAKOOK</h3>
+        <p>
+            Stay connected for exciting updates, special announcements,
+            photos and news. More exciting content is coming soon.
+        </p>
+    </div>
+</section>
+
+<section class="social" id="social">
+    <h2 class="section-title">STAY CONNECTED</h2>
+    <p class="section-subtitle">FOLLOW JUAKOOK ON SOCIAL MEDIA</p>
+
+    <div class="social-links">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">FACEBOOK</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TIKTOK</a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 JUAKOOK. ALL RIGHTS RESERVED.
+    <br><br>
+    MADE WITH PASSION.
+</footer>
+
+</body>
+</html>
