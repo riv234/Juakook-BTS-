@@ -6,11 +6,9 @@
 <meta name="theme-color" content="#100b1c">
 
 <title>JUAKOOK | Jungkook Fan Website</title>
-
-<meta name="description" content="Welcome to JUAKOOK — a fan-created website celebrating Jungkook's music, moments, and journey.">
+<meta name="description" content="JUAKOOK - A fan-created website celebrating Jungkook's music, talent and journey.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -46,8 +44,8 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(16, 11, 28, .96);
-    border-bottom: 1px solid rgba(168, 85, 247, .25);
+    background: rgba(16,11,28,.97);
+    border-bottom: 1px solid rgba(168,85,247,.25);
     backdrop-filter: blur(12px);
 }
 
@@ -75,12 +73,12 @@ header {
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 18px;
 }
 
 nav a {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 1px;
     color: #e9d5ff;
     transition: .3s;
@@ -98,8 +96,8 @@ nav a:hover {
     text-align: center;
     padding: 90px 20px;
     background:
-        radial-gradient(circle at 50% 40%, rgba(147, 51, 234, .35), transparent 45%),
-        linear-gradient(135deg, #100b1c, #241039 55%, #100b1c);
+        radial-gradient(circle at 50% 40%, rgba(147,51,234,.35), transparent 45%),
+        linear-gradient(135deg,#100b1c,#241039 55%,#100b1c);
     position: relative;
     overflow: hidden;
 }
@@ -110,7 +108,6 @@ nav a:hover {
     font-size: 330px;
     font-weight: 900;
     color: rgba(255,255,255,.025);
-    letter-spacing: -20px;
 }
 
 .hero-content {
@@ -122,23 +119,23 @@ nav a:hover {
     color: var(--light-purple);
     letter-spacing: 7px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(65px, 13vw, 130px);
+    font-size: clamp(60px,13vw,130px);
     line-height: 1.1;
     font-weight: 900;
     letter-spacing: 8px;
-    background: linear-gradient(90deg, #fff, #d8b4fe, #a855f7);
+    background: linear-gradient(90deg,#fff,#d8b4fe,#a855f7);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
 .hero h2 {
-    font-size: clamp(17px, 3vw, 25px);
+    font-size: clamp(17px,3vw,25px);
     letter-spacing: 5px;
     margin: 15px 0;
 }
@@ -176,7 +173,7 @@ nav a:hover {
 
 section {
     padding: 85px 6%;
-    scroll-margin-top: 75px;
+    scroll-margin-top: 80px;
 }
 
 .section-heading {
@@ -192,7 +189,7 @@ section {
 }
 
 .section-heading h2 {
-    font-size: clamp(30px, 5vw, 45px);
+    font-size: clamp(30px,5vw,45px);
     font-weight: 900;
     margin-top: 8px;
 }
@@ -215,7 +212,8 @@ section {
     color: white;
 }
 
-.gallery {
+.gallery,
+.social {
     background: #150e22;
 }
 
@@ -223,7 +221,7 @@ section {
     max-width: 1200px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 18px;
 }
 
@@ -232,7 +230,7 @@ section {
     border-radius: 15px;
     overflow: hidden;
     position: relative;
-    background: linear-gradient(145deg, #3b1b59, #171022);
+    background: linear-gradient(145deg,#3b1b59,#171022);
     border: 1px solid rgba(216,180,254,.2);
 }
 
@@ -254,7 +252,7 @@ section {
     left: 0;
     right: 0;
     padding: 15px;
-    background: linear-gradient(transparent, rgba(0,0,0,.85));
+    background: linear-gradient(transparent,rgba(0,0,0,.85));
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -267,267 +265,4 @@ section {
     margin-top: 25px;
 }
 
-.photo-credit a {
-    color: var(--light-purple);
-    text-decoration: underline;
-}
-
-.music-grid {
-    max-width: 1050px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.song {
-    background: var(--card);
-    border: 1px solid rgba(168,85,247,.2);
-    padding: 18px 20px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    transition: .3s;
-}
-
-.song:hover {
-    border-color: var(--purple);
-    transform: translateY(-3px);
-}
-
-.song-info h3 {
-    font-size: 14px;
-}
-
-.song-info p {
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.listen {
-    background: var(--purple);
-    color: white;
-    padding: 9px 13px;
-    border-radius: 20px;
-    font-size: 9px;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.listen:hover {
-    background: white;
-    color: #6b21a8;
-}
-
-.music-note {
-    text-align: center;
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 25px;
-}
-
-.updates-box {
-    max-width: 850px;
-    margin: auto;
-    padding: 40px 25px;
-    text-align: center;
-    border: 1px solid rgba(168,85,247,.4);
-    border-radius: 18px;
-    background: linear-gradient(135deg, #211331, #140d20);
-}
-
-.updates-box h3 {
-    font-size: 23px;
-    margin-bottom: 12px;
-}
-
-.updates-box p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.social {
-    background: #150e22;
-}
-
-.social-grid {
-    max-width: 850px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.social-link {
-    padding: 22px 12px;
-    text-align: center;
-    background: var(--card);
-    border: 1px solid rgba(168,85,247,.25);
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 800;
-    transition: .3s;
-}
-
-.social-link:hover {
-    background: var(--purple);
-    transform: translateY(-4px);
-}
-
-.contact-box {
-    max-width: 750px;
-    margin: auto;
-    padding: 40px 25px;
-    border-radius: 18px;
-    background: var(--card);
-    border: 1px solid rgba(168,85,247,.35);
-    text-align: center;
-}
-
-.contact-box p {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 12px 0;
-}
-
-.whatsapp-button {
-    display: inline-block;
-    margin-top: 15px;
-    background: #25D366;
-    color: white;
-    padding: 14px 25px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 900;
-    transition: .3s;
-}
-
-.whatsapp-button:hover {
-    background: #128C7E;
-    transform: translateY(-3px);
-}
-
-footer {
-    padding: 35px 20px;
-    text-align: center;
-    background: #0a0710;
-    border-top: 1px solid rgba(168,85,247,.2);
-}
-
-.footer-logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    color: var(--light-purple);
-}
-
-footer p {
-    color: #a99bb8;
-    font-size: 10px;
-    margin-top: 12px;
-}
-
-.floating-whatsapp {
-    position: fixed;
-    bottom: 22px;
-    right: 20px;
-    z-index: 999;
-    width: 57px;
-    height: 57px;
-    border-radius: 50%;
-    background: #25D366;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    font-weight: 900;
-    box-shadow: 0 5px 20px rgba(0,0,0,.4);
-}
-
-@media(max-width: 850px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .navbar {
-        flex-direction: column;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 13px;
-    }
-}
-
-@media(max-width: 550px) {
-    .hero {
-        min-height: 560px;
-    }
-
-    .hero h1 {
-        letter-spacing: 3px;
-    }
-
-    nav a {
-        font-size: 9px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .gallery-card {
-        height: 220px;
-    }
-
-    .music-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .social-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    section {
-        padding: 65px 5%;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="navbar">
-        <a href="#home" class="logo">JUA<span>KOOK</span></a>
-
-        <nav>
-            <a href="#home">HOME</a>
-            <a href="#about">ABOUT</a>
-            <a href="#gallery">GALLERY</a>
-            <a href="#music">MUSIC</a>
-            <a href="#updates">UPDATES</a>
-            <a href="#social">SOCIAL</a>
-            <a href="#contact">CONTACT</a>
-        </nav>
-    </div>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <div class="hero-label">A FAN WEBSITE DEDICATED TO</div>
-        <h1>JUAKOOK</h1>
-        <h2>JEON JUNGKOOK</h2>
-        <p>
-            Celebrating the music, talent, passion and unforgettable
-            moments of Jungkook. A place for fans to connect and share
-            their love for his journey.
-        </p>
-        <a href="#about" class="button">DISCOVER JUAKOOK</a>
-        <a href="#music" class="button outline
+.photo-credit a
