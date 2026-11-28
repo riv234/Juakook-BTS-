@@ -3,297 +3,491 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090611">
+<meta name="theme-color" content="#100b1c">
 
-<title>JUAKOOK | Official Artist Website</title>
-
-<meta name="description" content="Welcome to the world of JUAKOOK. Discover artist updates, photos, news and exclusive moments.">
+<title>JUAKOOK | Jungkook Fan Website</title>
+<meta name="description" content="JUAKOOK - A fan-created website celebrating Jungkook's music, talent and journey.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --purple: #a855f7;
+    --light-purple: #d8b4fe;
+    --dark: #100b1c;
+    --card: #1b1229;
+    --white: #ffffff;
+    --muted: #c4b5d5;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
 }
 
 body {
-    background: #090611;
-    color: white;
+    background: var(--dark);
+    color: var(--white);
     font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 header {
-    width: 100%;
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(9,6,17,0.95);
-    position: fixed;
+    position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid rgba(177,115,255,0.2);
+    background: rgba(16,11,28,.97);
+    border-bottom: 1px solid rgba(168,85,247,.25);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 27px;
     font-weight: 900;
     letter-spacing: 4px;
-    color: #c99aff;
+    color: var(--light-purple);
+}
+
+.logo span {
+    color: white;
 }
 
 nav {
     display: flex;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 18px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 1px;
+    color: #e9d5ff;
     transition: .3s;
 }
 
 nav a:hover {
-    color: #c99aff;
+    color: var(--purple);
 }
 
 .hero {
-    min-height: 100vh;
+    min-height: 660px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 120px 20px 70px;
+    padding: 90px 20px;
     background:
-    linear-gradient(rgba(9,6,17,.55),rgba(9,6,17,.95)),
-    radial-gradient(circle at center, #54247d, #090611 75%);
+        radial-gradient(circle at 50% 40%, rgba(147,51,234,.35), transparent 45%),
+        linear-gradient(135deg,#100b1c,#241039 55%,#100b1c);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "JK";
+    position: absolute;
+    font-size: 330px;
+    font-weight: 900;
+    color: rgba(255,255,255,.025);
 }
 
 .hero-content {
-    max-width: 850px;
-    animation: appear 1.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    color: var(--light-purple);
+    letter-spacing: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(55px, 12vw, 110px);
+    font-size: clamp(60px,13vw,130px);
+    line-height: 1.1;
     font-weight: 900;
-    letter-spacing: 12px;
-    text-shadow: 0 0 35px rgba(185,120,255,.5);
+    letter-spacing: 8px;
+    background: linear-gradient(90deg,#fff,#d8b4fe,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: clamp(17px,3vw,25px);
+    letter-spacing: 5px;
+    margin: 15px 0;
 }
 
 .hero p {
-    font-size: 13px;
-    letter-spacing: 5px;
-    color: #d7b8ff;
-    margin: 20px 0 35px;
+    max-width: 650px;
+    margin: 20px auto 30px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .button {
     display: inline-block;
-    padding: 15px 35px;
-    border: 1px solid #c99aff;
+    padding: 13px 25px;
+    margin: 7px;
     border-radius: 30px;
+    background: var(--purple);
     color: white;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
     transition: .3s;
 }
 
 .button:hover {
-    background: #a75bfa;
-    box-shadow: 0 0 25px #a75bfa;
+    background: white;
+    color: #6b21a8;
+    transform: translateY(-3px);
+}
+
+.button.outline {
+    background: transparent;
+    border: 1px solid var(--purple);
 }
 
 section {
-    padding: 100px 8%;
+    padding: 85px 6%;
+    scroll-margin-top: 80px;
 }
 
-.section-title {
+.section-heading {
     text-align: center;
-    font-size: 32px;
-    font-weight: 900;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
     letter-spacing: 5px;
-    margin-bottom: 20px;
 }
 
-.section-subtitle {
-    text-align: center;
-    color: #bda5d6;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 50px;
+.section-heading h2 {
+    font-size: clamp(30px,5vw,45px);
+    font-weight: 900;
+    margin-top: 8px;
 }
 
-.about {
-    background: #100b1a;
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
 }
 
 .about-content {
     max-width: 850px;
     margin: auto;
     text-align: center;
-    line-height: 2;
-    color: #d2c7df;
+    color: var(--muted);
     font-size: 14px;
 }
 
-.gallery {
-    background: #090611;
+.about-content strong {
+    color: white;
+}
+
+.gallery,
+.social {
+    background: #150e22;
 }
 
 .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
 }
 
 .gallery-card {
-    min-height: 260px;
-    border: 1px solid rgba(201,154,255,.3);
-    border-radius: 12px;
-    background: linear-gradient(145deg,#29153e,#120b20);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #d7b8ff;
-    font-size: 13px;
-    letter-spacing: 2px;
+    height: 310px;
+    border-radius: 15px;
     overflow: hidden;
-    transition: .4s;
+    position: relative;
+    background: linear-gradient(145deg,#3b1b59,#171022);
+    border: 1px solid rgba(216,180,254,.2);
 }
 
-.gallery-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 35px rgba(169,95,255,.2);
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
 }
 
-.updates {
-    background: #100b1a;
+.gallery-card:hover img {
+    transform: scale(1.08);
 }
 
-.update-box {
-    max-width: 750px;
-    margin: auto;
-    padding: 35px;
-    border: 1px solid rgba(201,154,255,.3);
-    border-radius: 12px;
-    text-align: center;
-    background: #171022;
-}
-
-.update-box h3 {
-    color: #d7b8ff;
-    margin-bottom: 15px;
+.gallery-card span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(transparent,rgba(0,0,0,.85));
+    font-size: 11px;
+    font-weight: 800;
     letter-spacing: 2px;
 }
 
-.update-box p {
-    color: #c8bdd5;
-    line-height: 1.8;
-    font-size: 13px;
-}
-
-.social {
+.photo-credit {
     text-align: center;
-    background: #090611;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 25px;
 }
 
-.social-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+.photo-credit a {
+    color: var(--light-purple);
+    text-decoration: underline;
+}
+
+.music-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
     gap: 15px;
-    margin-top: 35px;
 }
 
-.social-links a {
-    text-decoration: none;
-    color: white;
-    padding: 15px 25px;
-    border: 1px solid #a75bfa;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
+.song {
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,.2);
+    padding: 18px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     transition: .3s;
 }
 
-.social-links a:hover {
-    background: #a75bfa;
-    transform: scale(1.05);
+.song:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.song-info h3 {
+    font-size: 14px;
+}
+
+.song-info p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.listen {
+    background: var(--purple);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.listen:hover {
+    background: white;
+    color: #6b21a8;
+}
+
+.music-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+.updates-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(168,85,247,.4);
+    border-radius: 18px;
+    background: linear-gradient(135deg,#211331,#140d20);
+}
+
+.updates-box h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.updates-box p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.social-grid {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.social-link {
+    padding: 22px 12px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.social-link:hover {
+    background: var(--purple);
+    transform: translateY(-4px);
+}
+
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px 25px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,.35);
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.whatsapp-button {
+    display: inline-block;
+    margin-top: 15px;
+    background: #25D366;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 900;
+    transition: .3s;
+}
+
+.whatsapp-button:hover {
+    background: #128C7E;
+    transform: translateY(-3px);
 }
 
 footer {
+    padding: 35px 20px;
     text-align: center;
-    padding: 35px 15px;
-    background: #100b1a;
-    border-top: 1px solid rgba(201,154,255,.2);
-    color: #a99ab9;
-    font-size: 11px;
-    letter-spacing: 1px;
+    background: #0a0710;
+    border-top: 1px solid rgba(168,85,247,.2);
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.footer-logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--light-purple);
 }
 
-@media(max-width:700px) {
-    header {
-        padding: 18px 5%;
+footer p {
+    color: #a99bb8;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+.floating-whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    z-index: 999;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    background: #25D366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 900;
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+
+@media(max-width:850px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .navbar {
         flex-direction: column;
-        gap: 15px;
     }
 
     nav {
-        gap: 13px;
-        flex-wrap: wrap;
         justify-content: center;
+        gap: 13px;
+    }
+}
+
+@media(max-width:550px) {
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero h1 {
+        letter-spacing: 3px;
     }
 
     nav a {
         font-size: 9px;
     }
 
-    .logo {
-        font-size: 21px;
-    }
-
     .gallery-grid {
         grid-template-columns: repeat(2,1fr);
+        gap: 10px;
     }
 
     .gallery-card {
-        min-height: 180px;
+        height: 220px;
+    }
+
+    .music-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2,1fr);
     }
 
     section {
-        padding: 75px 6%;
-    }
-}
-
-@media(max-width:400px) {
-    .gallery-grid {
-        grid-template-columns: 1fr;
+        padding: 65px 5%;
     }
 }
 </style>
@@ -302,90 +496,339 @@ footer {
 <body>
 
 <header>
-    <div class="logo">JUAKOOK</div>
+    <div class="navbar">
+        <a href="#home" class="logo">JUA<span>KOOK</span></a>
 
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#gallery">GALLERY</a>
-        <a href="#updates">UPDATES</a>
-        <a href="#social">SOCIAL</a>
-    </nav>
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#gallery">GALLERY</a>
+            <a href="#music">MUSIC</a>
+            <a href="#updates">UPDATES</a>
+            <a href="#social">SOCIAL</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+    </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
     <div class="hero-content">
+        <div class="hero-label">A FAN WEBSITE DEDICATED TO</div>
         <h1>JUAKOOK</h1>
-        <p>MUSIC • ART • INSPIRATION</p>
-        <a href="#about" class="button">DISCOVER MORE</a>
+        <h2>JEON JUNGKOOK</h2>
+
+        <p>
+            Celebrating the music, talent, passion and unforgettable
+            moments of Jungkook. A place for fans to connect and share
+            their love for his journey.
+        </p>
+
+        <a href="#about" class="button">DISCOVER JUAKOOK</a>
+        <a href="#music" class="button outline">EXPLORE MUSIC</a>
     </div>
 </section>
 
-<section class="about" id="about">
-    <h2 class="section-title">ABOUT JUAKOOK</h2>
-    <p class="section-subtitle">THE ARTIST • THE JOURNEY • THE INSPIRATION</p>
+<section id="about">
+    <div class="section-heading">
+        <small>GET TO KNOW</small>
+        <h2>ABOUT JUAKOOK</h2>
+    </div>
 
     <div class="about-content">
-        Welcome to the official JUAKOOK website.
-
-        <br><br>
-
-        Explore the world of JUAKOOK, discover the latest updates,
-        enjoy memorable moments and stay connected with the journey.
-
-        <br><br>
-
-        Thank you for being part of this incredible journey.
+        <p>
+            Welcome to <strong>JUAKOOK</strong>, a fan-created space
+            dedicated to <strong>Jeon Jungkook</strong>, the talented
+            singer and performer known around the world as a member of
+            BTS and for his successful solo music.
+            <br><br>
+            This website celebrates his artistry, performances,
+            music and special moments. Whether you have supported
+            Jungkook for years or recently discovered his music,
+            you are welcome here.
+            <br><br>
+            Thank you for being part of the JUAKOOK fan community.
+        </p>
     </div>
 </section>
 
 <section class="gallery" id="gallery">
-    <h2 class="section-title">PHOTO GALLERY</h2>
-    <p class="section-subtitle">SPECIAL MOMENTS AND MEMORIES</p>
+    <div class="section-heading">
+        <small>CAPTURED MOMENTS</small>
+        <h2>JUNGKOOK GALLERY</h2>
+        <p>A collection of memorable Jungkook moments.</p>
+    </div>
 
     <div class="gallery-grid">
-        <div class="gallery-card">PHOTO 01</div>
-        <div class="gallery-card">PHOTO 02</div>
-        <div class="gallery-card">PHOTO 03</div>
-        <div class="gallery-card">PHOTO 04</div>
-        <div class="gallery-card">PHOTO 05</div>
-        <div class="gallery-card">PHOTO 06</div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/1117_Jungkook_(BTS)_Dispatch_Photo_Shoot_LA_(1).png"
+            alt="Jungkook photoshoot">
+            <span>JUNGKOOK 01</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/1117_Jungkook_(BTS)_Dispatch_Photo_Shoot_LA_(2).png"
+            alt="Jungkook portrait">
+            <span>JUNGKOOK 02</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/1117_Jungkook_(BTS)_Dispatch_Photo_Shoot_LA_(3).png"
+            alt="Jungkook photoshoot moment">
+            <span>JUNGKOOK 03</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/170529_Jungkook_at_a_press_conference_for_the_BBMAs_(1).png"
+            alt="Jungkook at press conference">
+            <span>JUNGKOOK 04</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/180524_Jungkook_at_a_press_conference_for_Love_Yourself_Tear_(1).png"
+            alt="Jungkook Love Yourself Tear era">
+            <span>JUNGKOOK 05</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/181016_Jungkook_performing_Euphoria_in_Berlin_(1).png"
+            alt="Jungkook performing Euphoria">
+            <span>JUNGKOOK 06</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/181016_Jungkook_performing_Euphoria_in_Berlin_(2).png"
+            alt="Jungkook live performance">
+            <span>JUNGKOOK 07</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeon_Jung-kook_at_the_31st_Golden_Disk_Awards_01.jpg"
+            alt="Jungkook at Golden Disk Awards">
+            <span>JUNGKOOK 08</span>
+        </div>
+
     </div>
+
+    <p class="photo-credit">
+        Photo sources:
+        <a href="https://commons.wikimedia.org/wiki/Category:Jung_Kook"
+        target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+        Check individual image licenses and attribution requirements.
+    </p>
 </section>
 
-<section class="updates" id="updates">
-    <h2 class="section-title">LATEST UPDATES</h2>
-    <p class="section-subtitle">NEWS AND ANNOUNCEMENTS</p>
+<section id="music">
+    <div class="section-heading">
+        <small>THE SOUND OF JUNGKOOK</small>
+        <h2>MUSIC COLLECTION</h2>
+        <p>Explore ten memorable Jungkook songs.</p>
+    </div>
 
-    <div class="update-box">
+    <div class="music-grid">
+
+        <div class="song">
+            <div class="song-info">
+                <h3>01. Seven</h3>
+                <p>Jung Kook feat. Latto</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Seven+official+music+video">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>02. Standing Next to You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Standing+Next+to+You">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>03. 3D</h3>
+                <p>Jung Kook feat. Jack Harlow</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+3D+official">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>04. Still With You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Still+With+You">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>05. Euphoria</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=BTS+Jungkook+Euphoria">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>06. Dreamers</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Dreamers+FIFA">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>07. Yes or No</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Yes+or+No">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>08. Hate You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Hate+You">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>09. Please Don't Change</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Please+Dont+Change">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>10. My You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+My+You">LISTEN ▶</a>
+        </div>
+
+    </div>
+
+    <p class="music-note">
+        Listening buttons open YouTube search results.
+        Music and videos remain hosted by their respective rights holders.
+    </p>
+</section>
+
+<section id="updates">
+    <div class="section-heading">
+        <small>STAY CONNECTED</small>
+        <h2>LATEST UPDATES</h2>
+    </div>
+
+    <div class="updates-box">
         <h3>WELCOME TO JUAKOOK</h3>
         <p>
-            Stay connected for exciting updates, special announcements,
-            photos and news. More exciting content is coming soon.
+            Stay connected with this fan website for Jungkook music,
+            memorable moments, gallery highlights and community updates.
+            Check back for new additions.
         </p>
     </div>
 </section>
 
 <section class="social" id="social">
-    <h2 class="section-title">STAY CONNECTED</h2>
-    <p class="section-subtitle">FOLLOW JUAKOOK ON SOCIAL MEDIA</p>
+    <div class="section-heading">
+        <small>FOLLOW AND CONNECT</small>
+        <h2>SOCIAL MEDIA</h2>
+        <p>Explore these social media pages.</p>
+    </div>
 
-    <div class="social-links">
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener">FACEBOOK</a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TIKTOK</a>
+    <div class="social-grid">
+
+        <a class="social-link"
+        href="https://www.instagram.com/mnijungkook/"
+        target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+
+        <a class="social-link"
+        href="https://www.tiktok.com/@jungkook"
+        target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
+
+        <a class="social-link"
+        href="https://www.youtube.com/@60ww0w_6am"
+        target="_blank" rel="noopener noreferrer">JUNGKOOK YOUTUBE ↗</a>
+
+        <a class="social-link"
+        href="https://www.youtube.com/@BTS"
+        target="_blank" rel="noopener noreferrer">BTS YOUTUBE ↗</a>
+
+        <a class="social-link"
+        href="https://www.facebook.com/bangtan.official/"
+        target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a>
+
+    </div>
+</section>
+
+<section id="contact">
+    <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>CONTACT JUAKOOK</h2>
+    </div>
+
+    <div class="contact-box">
+        <h3>LET'S CONNECT</h3>
+
+        <p>
+            Have a question or message about the JUAKOOK website?
+            You can reach the website contact through WhatsApp.
+        </p>
+
+        <p><strong>WhatsApp: +1 (873) 884-1077</strong></p>
+
+        <a class="whatsapp-button"
+        href="https://wa.me/18738841077?text=Hello%20JUAKOOK%2C%20I%20visited%20your%20website."
+        target="_blank" rel="noopener noreferrer">
+            CHAT WITH US ON WHATSAPP
+        </a>
     </div>
 </section>
 
 </main>
 
 <footer>
-    © 2026 JUAKOOK. ALL RIGHTS RESERVED.
-    <br><br>
-    MADE WITH PASSION.
+    <div class="footer-logo">JUAKOOK</div>
+
+    <p>CELEBRATING THE MUSIC AND JOURNEY OF JUNGKOOK.</p>
+
+    <p>
+        This is an independent fan-created website.
+        It is not affiliated with, endorsed by, or officially connected
+        to Jungkook, BTS, or BIGHIT MUSIC.
+    </p>
+
+    <p>© 2026 JUAKOOK FAN WEBSITE. ALL RIGHTS RESERVED.</p>
 </footer>
 
+<a class="floating-whatsapp"
+href="https://wa.me/18738841077"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Contact JUAKOOK on WhatsApp"
+title="Contact JUAKOOK on WhatsApp">W</a>
+
 </body>
-</html>
+</html> 
