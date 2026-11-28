@@ -441,17 +441,6 @@ footer p {
     box-shadow: 0 5px 20px rgba(0,0,0,.4);
 }
 
-/* Hidden background music only */
-.background-music {
-    position: fixed;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-    left: -10px;
-    bottom: -10px;
-}
-
 @media(max-width:850px) {
     .gallery-grid {
         grid-template-columns: repeat(2,1fr);
@@ -505,6 +494,32 @@ footer p {
 </head>
 
 <body>
+
+<!-- BACKGROUND MUSIC ONLY -->
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+backgroundMusic.volume = 0.35;
+
+// Try autoplay. If the browser blocks it,
+// start music after the visitor's first interaction.
+window.addEventListener("load", function() {
+    backgroundMusic.play().catch(function() {
+        const startMusic = function() {
+            backgroundMusic.play().catch(function(){});
+            document.removeEventListener("click", startMusic);
+            document.removeEventListener("touchstart", startMusic);
+        };
+
+        document.addEventListener("click", startMusic);
+        document.addEventListener("touchstart", startMusic);
+    });
+});
+</script>
 
 <header>
     <div class="navbar">
@@ -575,39 +590,271 @@ footer p {
 
         <div class="gallery-card">
             <img loading="lazy"
-            src="https://biz.chosun.com/resizer/v2/GZSGKZJSGRRTMOJTHA2GCODGMY.jpg?auth=753e546a2859046a3e076f7c3f3878ca32d1b6f634502d49de23b9d355f291a2&height=1200&smart=true&width=900"
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b053aefe23a2-1120x1400.jpg"
             alt="Jungkook Vogue Korea November 2026">
             <span>JUNGKOOK 01</span>
         </div>
 
         <div class="gallery-card">
             <img loading="lazy"
-            src="https://biz.chosun.com/resizer/v2/GFTDMZDBMUZTKZRQGY2WGMJVGM.jpg?auth=ecc25ad0214058ddc0d5828e9325936aedbcd9d147d3cf5519fd6ff8dfd62a4d&height=1200&smart=true&width=900"
-            alt="Jungkook Vogue Korea Chanel Beauty">
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b0535121e8bb-1120x1400.jpg"
+            alt="Jungkook Vogue Korea portrait">
             <span>JUNGKOOK 02</span>
         </div>
 
         <div class="gallery-card">
             <img loading="lazy"
-            src="https://www.instagram.com/p/DgJS7wziT0B/media/?size=l"
-            alt="Jungkook latest Vogue Korea photoshoot">
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b0535898fc45-1400x1115.jpg"
+            alt="Jungkook Chanel Vogue photoshoot">
             <span>JUNGKOOK 03</span>
         </div>
 
         <div class="gallery-card">
             <img loading="lazy"
-            src="https://www.instagram.com/p/DgJS7wziT0B/media/?size=l"
-            alt="Jungkook Chanel Beauty photoshoot">
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b0535f334acd-1400x1115.jpg"
+            alt="Jungkook Vogue Korea Chanel photoshoot">
             <span>JUNGKOOK 04</span>
         </div>
 
         <div class="gallery-card">
             <img loading="lazy"
-            src="https://biz.chosun.com/resizer/v2/GZSGKZJSGRRTMOJTHA2GCODGMY.jpg?auth=753e546a2859046a3e076f7c3f3878ca32d1b6f634502d49de23b9d355f291a2&height=1200&smart=true&width=900"
-            alt="Jungkook latest portrait">
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b05367145a80-1120x1400.jpg"
+            alt="Jungkook running in Vogue photoshoot">
             <span>JUNGKOOK 05</span>
         </div>
 
         <div class="gallery-card">
             <img loading="lazy"
-            src="https://biz.chosun.com/resizer/v2/GFTDMZDBMUZTKZRQGY2WGMJVGM.jpg?auth=ecc25ad0214058ddc0d5828e9325936aedbcd9d147d3cf5519fd6ff8dfd62a4d&height=1200&smart=true&width=900"
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b0536b31824f-1120x1400.jpg"
+            alt="Jungkook Vogue black and white portrait">
+            <span>JUNGKOOK 06</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b05372d89066-1120x1400.jpg"
+            alt="Jungkook Vogue Korea outdoor photoshoot">
+            <span>JUNGKOOK 07</span>
+        </div>
+
+        <div class="gallery-card">
+            <img loading="lazy"
+            src="https://img.vogue.co.kr/vogue/2026/11/style_6b05378d449d7-1120x1400.jpg"
+            alt="Jungkook Vogue Korea photoshoot">
+            <span>JUNGKOOK 08</span>
+        </div>
+
+    </div>
+
+    <p class="photo-credit">
+        Photo source:
+        <a href="https://www.vogue.co.kr/2026/11/25/자유의-향기-정국/"
+        target="_blank" rel="noopener noreferrer">Vogue Korea</a>.
+        Images are credited to their respective rights holders.
+    </p>
+</section>
+
+<section id="music">
+    <div class="section-heading">
+        <small>THE SOUND OF JUNGKOOK</small>
+        <h2>MUSIC COLLECTION</h2>
+        <p>Explore ten memorable Jungkook songs.</p>
+    </div>
+
+    <div class="music-grid">
+
+        <div class="song">
+            <div class="song-info">
+                <h3>01. Seven</h3>
+                <p>Jung Kook feat. Latto</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Seven+official+music+video">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>02. Standing Next to You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Standing+Next+to+You">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>03. 3D</h3>
+                <p>Jung Kook feat. Jack Harlow</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+3D+official">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>04. Still With You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Still+With+You">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>05. Euphoria</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=BTS+Jungkook+Euphoria">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>06. Dreamers</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Dreamers+FIFA">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>07. Yes or No</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Yes+or+No">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>08. Hate You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Hate+You">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>09. Please Don't Change</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+Please+Dont+Change">LISTEN ▶</a>
+        </div>
+
+        <div class="song">
+            <div class="song-info">
+                <h3>10. My You</h3>
+                <p>Jung Kook</p>
+            </div>
+            <a class="listen" target="_blank" rel="noopener noreferrer"
+            href="https://www.youtube.com/results?search_query=Jung+Kook+My+You">LISTEN ▶</a>
+        </div>
+
+    </div>
+
+    <p class="music-note">
+        Listening buttons open YouTube search results.
+        Music and videos remain hosted by their respective rights holders.
+    </p>
+</section>
+
+<section id="updates">
+    <div class="section-heading">
+        <small>STAY CONNECTED</small>
+        <h2>LATEST UPDATES</h2>
+    </div>
+
+    <div class="updates-box">
+        <h3>WELCOME TO JUAKOOK</h3>
+        <p>
+            Stay connected with this fan website for Jungkook music,
+            memorable moments, gallery highlights and community updates.
+            Check back for new additions.
+        </p>
+    </div>
+</section>
+
+<section class="social" id="social">
+    <div class="section-heading">
+        <small>FOLLOW AND CONNECT</small>
+        <h2>SOCIAL MEDIA</h2>
+        <p>Explore these social media pages.</p>
+    </div>
+
+    <div class="social-grid">
+
+        <a class="social-link"
+        href="https://www.instagram.com/mnijungkook/"
+        target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+
+        <a class="social-link"
+        href="https://www.tiktok.com/@jungkook"
+        target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
+
+        <a class="social-link"
+        href="https://www.youtube.com/@60ww0w_6am"
+        target="_blank" rel="noopener noreferrer">JUNGKOOK YOUTUBE ↗</a>
+
+        <a class="social-link"
+        href="https://www.youtube.com/@BTS"
+        target="_blank" rel="noopener noreferrer">BTS YOUTUBE ↗</a>
+
+        <a class="social-link"
+        href="https://www.facebook.com/bangtan.official/"
+        target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a>
+
+    </div>
+</section>
+
+<section id="contact">
+    <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>CONTACT JUAKOOK</h2>
+    </div>
+
+    <div class="contact-box">
+        <h3>LET'S CONNECT</h3>
+
+        <p>
+            Have a question or message about the JUAKOOK website?
+            You can reach the website contact through WhatsApp.
+        </p>
+
+        <p><strong>WhatsApp: +1 (873) 884-1077</strong></p>
+
+        <a class="whatsapp-button"
+        href="https://wa.me/18738841077?text=Hello%20JUAKOOK%2C%20I%20visited%20your%20website."
+        target="_blank" rel="noopener noreferrer">
+            CHAT WITH US ON WHATSAPP
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">JUAKOOK</div>
+
+    <p>CELEBRATING THE MUSIC AND JOURNEY OF JUNGKOOK.</p>
+
+    <p>
+        This is an independent fan-created website.
+        It is not affiliated with, endorsed by, or officially connected
+        to Jungkook, BTS, or BIGHIT MUSIC.
+    </p>
+
+    <p>© 2026 JUAKOOK FAN WEBSITE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<a class="floating-whatsapp"
+href="https://wa.me/18738841077"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Contact JUAKOOK on WhatsApp"
+title="Contact JUAKOOK on WhatsApp">W</a>
+
+</body>
+</html>
